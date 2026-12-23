@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10193a">
+<title>STIKI HR</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>html,body{margin:0;height:100%;background:#10193a;color:#fff;font:16px system-ui,sans-serif}iframe{border:0;width:100%;height:100%;display:block}#note{display:none;padding:32px;text-align:center}</style>
+</head>
+<body>
+<div id="note"></div>
+<iframe id="app" title="STIKI HR"></iframe>
+<script>
+// Paste your Apps Script web app URL (it ends in /exec) between the quotes.
+const APP_URL = 'PASTE_YOUR_EXEC_URL_HERE';
+
+const app = document.getElementById('app'), note = document.getElementById('note');
+function show() {
+  const problem = !APP_URL.startsWith('https://') ? 'Add your web app URL in docs/index.html.'
+    : !navigator.onLine ? 'No internet. Time in and time out need a connection.' : '';
+  note.textContent = problem;
+  note.style.display = problem ? 'block' : 'none';
+  app.style.display = problem ? 'none' : 'block';
+  if (!problem && !app.src) app.src = APP_URL;
+}
+addEventListener('online', show);
+addEventListener('offline', show);
+show();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
